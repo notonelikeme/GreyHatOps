@@ -1,11 +1,136 @@
-<div align="center">
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+# 🏛️ GREYHAT OS: MASTER ARCHITECTURE BLUEPRINT
 
-  <h1>Built with AI Studio</h2>
+**CLASSIFICATION:** GREY OPS / AUTHORIZED AUDIT ONLY  
+**VERSION:** 7.0 (AGENTIC HIVE)  
+**STATUS:** PRODUCTION-READY
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 1. 🏗️ SYSTEM ARCHITECTURE (HYBRID)
 
-</div>
+Greyhat OS operates on a **Decoupled Hybrid Architecture**. This ensures security isolation between the "Brain" (Reasoning) and the "Muscle" (Execution).
+
+### A. The "Brain" (Control Plane) - `localhost:5173`
+- **Technology**: React 19 + TypeScript + Vite.
+- **Role**: AI Reasoning (Gemini 2.5), State Management, Reporting, C2 Dashboard.
+- **Persistence**: IndexedDB (Browser-Local Encrypted Storage).
+- **Safety**: "Scope Guardian" Module (Client-Side).
+
+### B. The "Muscle" (Execution Plane) - Docker Swarm
+- **Technology**: Python 3.10 + Redis + PostgreSQL + Foundry + Nuclei.
+- **Role**: Heavy scanning, exploits, smart contract interaction, continuous monitoring.
+- **Communication**: Asynchronous Event Bus (Redis).
+
+---
+
+## 2. 🗂️ DIRECTORY STRUCTURE (WHERE TO PUT FILES)
+
+To launch fully, you must structure your local environment exactly as follows. Treat the root of this project as `/greyhat-ops/`.
+
+```text
+greyhat-ops/               <-- ROOT (The "Brain")
+├── .env                   <-- [CRITICAL] Your API Keys (See Section 3)
+├── package.json           <-- Dependencies for the Web App
+├── docker-compose.yml     <-- Infrastructure Definition (Generated from App)
+├── setup.sh               <-- Auto-Installer (Generated from App)
+├── troubleshoot.bat       <-- Windows Fix Script
+├── src/                   <-- Frontend Source Code
+│
+├── backend/               <-- [CREATE THIS] The "Muscle" (Docker Contexts)
+│   ├── orchestrator/      <-- Python Hive Mind
+│   │   ├── main.py
+│   │   ├── requirements.txt
+│   │   └── Dockerfile
+│   │
+│   ├── agents/            <-- Specialized Agents
+│   │   ├── recon/         <-- Passive Recon Agent
+│   │   ├── scanner/       <-- Active Vuln Scanner
+│   │   └── web3/          <-- Smart Contract Auditor
+│   │
+│   └── data/              <-- Shared Volumes
+│       ├── wordlists/     <-- SecLists / Custom Fuzz Lists
+│       └── findings/      <-- Raw JSON results
+```
+
+---
+
+## 3. 🎒 THE GATHER LIST (PREREQUISITES)
+
+Before launching, you must gather the following **External Assets**. Do not proceed without them.
+
+### A. Mandatory API Keys (The Intelligence)
+| Service | Env Variable | Purpose | Get It Here |
+| :--- | :--- | :--- | :--- |
+| **Google Gemini** | `API_KEY` | **The Brain.** Powers logic, report generation, and decision making. | [Google AI Studio](https://aistudio.google.com/) |
+| **Uniblock** | `VITE_UNIBLOCK_API_KEY` | **Web3 Data.** Live contract balances, gas, and tx history. | [Uniblock Docs](https://docs.uniblock.dev/) |
+
+### B. Infrastructure Keys (The Backend)
+| Service | Env Variable | Purpose | Notes |
+| :--- | :--- | :--- | :--- |
+| **Ethereum RPC** | `ETH_RPC_URL` | **Forking.** Required for Foundry/PoC replay. | Alchemy or Infura (Mainnet) |
+| **Postgres DB** | `DB_PASSWORD` | **Long-term Memory.** Stores historical scan data. | Self-generated password. |
+
+### C. Software Dependencies
+1.  **Node.js v18+**: For the Control Plane.
+2.  **Docker Desktop**: For the Execution Plane (Agents).
+3.  **Git**: For version control.
+
+---
+
+## 4. 🚀 LAUNCH SEQUENCE (STEP-BY-STEP)
+
+### PHASE 1: IGNITION (The Control Plane)
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+    *Windows Users: If you see EPERM errors, run `troubleshoot.bat` instead.*
+
+2.  **Configure Environment**:
+    Create `.env` in the root:
+    ```bash
+    API_KEY=AIzaSy...
+    VITE_UNIBLOCK_API_KEY=...
+    ```
+3.  **Start Dashboard**:
+    ```bash
+    npm run dev
+    ```
+    *Access http://localhost:5173. You now have the Interface and AI Brain.*
+
+### PHASE 2: DEPLOYMENT (The Execution Plane)
+To spin up the heavy agents:
+
+1.  **Open the App**: Go to the **"Deployment Center"** (Rocket Icon 🚀 on sidebar).
+2.  **Download Configs**: Click "DOWNLOAD CONFIGURATION". This will save:
+    - `docker-compose.yml`
+    - `.env` (template)
+    - `setup.sh`
+3.  **Initialize Backend**:
+    Move these files to your root folder and run:
+    ```bash
+    # 1. Update the backend .env with your RPC/DB keys
+    # 2. Launch the Swarm
+    docker-compose up -d
+    ```
+
+### PHASE 3: VERIFICATION
+1.  **Web UI**: Green "IDLE" status on Architect Sidebar.
+2.  **Docker**: Run `docker ps`. You should see:
+    - `greyhat-orchestrator`
+    - `greyhat-redis`
+    - `greyhat-postgres`
+
+---
+
+## 5. ⚠️ TROUBLESHOOTING
+
+### Windows "EPERM: mkdir 'C:\'" Error
+This happens if you have a `node_modules` folder in the root of your C: drive.
+1.  Delete `C:\node_modules`.
+2.  Run `troubleshoot.bat` included in this repo.
+
+---
+
+*Master Architecture Blueprint Generated by Greyhat AI Core.*
